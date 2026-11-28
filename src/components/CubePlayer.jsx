@@ -19,12 +19,12 @@ const MASKS = {
 
 const LONGITUDE = { FR: 31, FL: -31, BR: 149, BL: -149 };
 
-export default function CubePlayer({ alg, stickering = "full", anchor = "end", autoLoop = false, compact = false, slot, setup = "", showFingers = false, phases = null }) {
+export default function CubePlayer({ alg, stickering = "full", anchor = "end", autoLoop = false, compact = false, slot, setup = "", showFingers = false, phases = null, onIndex = null, initialSpeed = 1 }) {
   const host = useRef(null);
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [index, setIndex] = useState(0);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(SPEEDS.includes(initialSpeed) ? initialSpeed : 1);
   const [elapsedMs, setElapsedMs] = useState(0);
   const timerRef = useRef({ running: false, startedAt: 0, base: 0, raf: 0 });
   const moves = parseAlg(alg).map(moveToString);
@@ -202,6 +202,10 @@ export default function CubePlayer({ alg, stickering = "full", anchor = "end", a
   }, [alg, stickering, anchor, autoLoop, slot, setup, resetTimer, startTimer, stopTimer, applyCubeColors]);
 
   useEffect(() => { if (player.current) player.current.tempoScale = speed; }, [speed]);
+
+  // Let a parent follow the move index (used by the permutation mandala to
+  // re-colour its dots in lock-step, so the two views can never drift apart).
+  useEffect(() => { onIndex?.(index); }, [index, onIndex]);
 
   const step = useCallback((dir) => {
     const p = player.current; if (!p) return;

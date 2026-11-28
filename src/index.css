@@ -482,6 +482,32 @@ code, .mono { font-family: var(--mono); }
 .permcircles__dots circle { stroke: var(--ink); stroke-width: .8; }
 .fig-circles figcaption { align-self: stretch; }
 @keyframes permcircles-spin { to { transform: rotate(360deg); } }
+
+/* Interactive "9 circles" permutation mandala: 3D cube + flat mandala in step. */
+.fig-mandala { margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 680px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.fig-mandala figcaption { margin: 0; }
+.mandala { display: flex; flex-wrap: wrap; gap: 18px 24px; align-items: center; justify-content: center; }
+.mandala__cube { flex: 1 1 240px; min-width: 0; max-width: 320px; }
+.mandala__cube .player__stage { max-height: 280px; }
+.mandala__viz { flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mandala__meta { align-self: stretch; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mandala__move { font-family: var(--mono); font-weight: 700; font-size: clamp(22px, 7vw, 40px); line-height: 1; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mandala__count { font-family: var(--mono); font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mandala__svg { width: 100%; max-width: 320px; height: auto; display: block; }
+.mandala__rings circle { stroke: var(--muted); stroke-width: 1; opacity: .32; }
+.mandala__flash { stroke: #fff; stroke-width: 2.4; filter: drop-shadow(0 0 3px rgba(255,255,255,.7)); animation: mandala-flash 720ms ease-out forwards; }
+@keyframes mandala-flash {
+  0% { opacity: 0; stroke-width: 3.6; }
+  14% { opacity: 1; stroke-width: 2.6; }
+  100% { opacity: 0; stroke-width: 2; }
+}
+.mandala__trails path { stroke-width: 5.4; stroke-linecap: round; }
+.mandala__dots circle { stroke: var(--ink); stroke-width: .7; transition: fill .3s ease; }
+.mandala__seq { align-self: stretch; margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 6px; justify-content: center; font-family: var(--mono); font-size: 13px; }
+.mandala__tok { color: var(--muted); padding: 1px 4px; border-radius: 6px; transition: color .25s ease, background .25s ease; }
+.mandala__tok.is-done { color: var(--ink); }
+.mandala__tok.is-next { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+
 .fig { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .ufc { flex: none; max-width: 100%; height: auto; }
 .fig__cap { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: 10px; }

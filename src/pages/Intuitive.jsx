@@ -7,6 +7,7 @@ import UFaceCycles from "../components/UFaceCycles.jsx";
 import CycleLab from "../components/CycleLab.jsx";
 import CubePlayer from "../components/CubePlayer.jsx";
 import PermutationCircles from "../components/PermutationCircles.jsx";
+import PermutationMandala from "../components/PermutationMandala.jsx";
 
 function TableCell({ cell, as: Cell }) {
   if (cell && typeof cell === "object" && cell.alg) {
@@ -38,6 +39,13 @@ function Block({ block }) {
       return (
         <figure className="fig-circles">
           <PermutationCircles />
+          {block.caption && <figcaption className="cyc">{renderInline(block.caption)}</figcaption>}
+        </figure>
+      );
+    case "mandala":
+      return (
+        <figure className="fig-mandala">
+          <PermutationMandala alg={block.moves} initialSpeed={block.speed || 1} />
           {block.caption && <figcaption className="cyc">{renderInline(block.caption)}</figcaption>}
         </figure>
       );
