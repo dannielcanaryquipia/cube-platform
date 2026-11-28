@@ -20,6 +20,7 @@ import CasePage from "./pages/CasePage.jsx";
 import Solve from "./pages/Solve.jsx";
 import CubeTimer from "./pages/CubeTimer.jsx";
 import Settings from "./pages/Settings.jsx";
+import Intuitive from "./pages/Intuitive.jsx";
 
 function SearchBox() {
   const nav = useNavigate();
@@ -60,6 +61,7 @@ function Shell() {
     { path: "/notation", title: "Notation", sub: "Moves & finger tricks" },
     { path: "/cross", title: "Cross", sub: "Build the white cross" },
     ...SETS.map((s) => ({ path: s.path, title: s.title, sub: s.subtitle })),
+    { path: "/intuitive", title: "Without Algs", sub: "Solve by understanding" },
     { path: "/solve", title: "Solve", sub: "Paint & solve a cube" },
     { path: "/timer", title: "Timer", sub: "Time your solves" },
   ];
@@ -106,6 +108,7 @@ function Shell() {
             <Route path="/notation" element={<Notation />} />
             <Route path="/cross" element={<Cross />} />
             {SETS.map((s) => <Route key={s.id} path={s.path} element={<AlgSet set={s} />} />)}
+            <Route path="/intuitive" element={<Intuitive />} />
             <Route path="/solve" element={<Solve />} />
             <Route path="/timer" element={<CubeTimer />} />
             <Route path="/search" element={<Search />} />

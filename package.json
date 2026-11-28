@@ -8,7 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "verify": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs && node scripts/verify-permutation.mjs",
     "verify:solve": "node scripts/solve-check.mjs 200",
     "verify:ui": "node scripts/ui-check.mjs",
     "gen:f2l": "node --max-old-space-size=4096 scripts/gen-f2l.mjs"
