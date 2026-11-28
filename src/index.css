@@ -475,6 +475,13 @@ code, .mono { font-family: var(--mono); }
 .fig-cube { margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm); }
 .fig-cube .player__stage { max-height: 300px; }
 .fig-cube figcaption { margin: 0; }
+.fig-circles { margin: 0; display: flex; flex-direction: column; gap: 10px; align-items: center; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.permcircles { width: 100%; max-width: 300px; height: auto; display: block; }
+.permcircles__spin { transform-box: view-box; transform-origin: 160px 160px; animation: permcircles-spin 150s linear infinite; }
+.permcircles__rings circle { stroke: var(--muted); stroke-width: 1; opacity: .3; }
+.permcircles__dots circle { stroke: var(--ink); stroke-width: .8; }
+.fig-circles figcaption { align-self: stretch; }
+@keyframes permcircles-spin { to { transform: rotate(360deg); } }
 .fig { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .ufc { flex: none; max-width: 100%; height: auto; }
 .fig__cap { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: 10px; }

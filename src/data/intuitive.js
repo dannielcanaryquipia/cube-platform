@@ -24,6 +24,7 @@ export const chapters = [
     id: "reading", num: "00", title: "Reading the picture",
     blocks: [
       { type: "cube", moves: "F L' B' R' M U M' L' U E B M U E' R'", caption: "The scramble `F L' B' R' M U M' L' U E B M U E' R'` animated on a solved cube — fifteen quarter-turns, one permutation. Watch which pieces travel." },
+      { type: "circles", caption: "The same cube drawn flat: **9 faint circles are the 9 layers**, and every coloured dot is one sticker, grouped by the face it belongs to. A layer turn slides that circle's dots a quarter-turn around it — and where two circles overlap, one turn drags pieces out of another." },
       { type: "p", text: "Each of the 9 circles is one layer of the cube: `U E D` (horizontal), `L M R` (vertical, left to right) and `F S B` (front to back). The dots on a circle are the stickers that layer carries. Turning that layer rotates its dots one quarter of the way around the circle. Dots where two circles overlap belong to two layers, and that overlap is the whole reason the cube is hard: moving one layer always drags pieces out of another." },
       { type: "p", text: "The scramble under the picture, `F L' B' R' M U M' L' U E B M U E' R'`, is 15 of those quarter-rotations applied one after another. A whole scramble, however long, is still just one rearrangement of the stickers. That single rearrangement is what mathematicians call a **permutation**." },
       { type: "box", blocks: [

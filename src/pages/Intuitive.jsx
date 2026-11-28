@@ -6,6 +6,7 @@ import TryOnCube from "../components/TryOnCube.jsx";
 import UFaceCycles from "../components/UFaceCycles.jsx";
 import CycleLab from "../components/CycleLab.jsx";
 import CubePlayer from "../components/CubePlayer.jsx";
+import PermutationCircles from "../components/PermutationCircles.jsx";
 
 function TableCell({ cell, as: Cell }) {
   if (cell && typeof cell === "object" && cell.alg) {
@@ -30,6 +31,13 @@ function Block({ block }) {
       return (
         <figure className="fig-cube">
           <CubePlayer key={block.moves} alg={block.moves} anchor="start" stickering="full" autoLoop compact />
+          {block.caption && <figcaption className="cyc">{renderInline(block.caption)}</figcaption>}
+        </figure>
+      );
+    case "circles":
+      return (
+        <figure className="fig-circles">
+          <PermutationCircles />
           {block.caption && <figcaption className="cyc">{renderInline(block.caption)}</figcaption>}
         </figure>
       );
