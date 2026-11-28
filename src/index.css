@@ -472,6 +472,9 @@ code, .mono { font-family: var(--mono); }
 .lab-big { font-family: var(--mono); font-weight: 700; font-size: clamp(16px, 4.2vw, 24px); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .recipe { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 
+.fig-cube { margin: 0; display: flex; flex-direction: column; gap: 10px; max-width: 360px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow-sm); }
+.fig-cube .player__stage { max-height: 300px; }
+.fig-cube figcaption { margin: 0; }
 .fig { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
 .ufc { flex: none; max-width: 100%; height: auto; }
 .fig__cap { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
