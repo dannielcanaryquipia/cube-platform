@@ -1,16 +1,16 @@
 # Graph Report - cube-platform  (2026-11-29)
 
 ## Corpus Check
-- 222 files · ~821,238 words
+- 222 files · ~821,546 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 4634 nodes · 11023 edges · 217 communities (171 shown, 46 thin omitted)
+- 4635 nodes · 11024 edges · 196 communities (151 shown, 45 thin omitted)
 - Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 663 edges (avg confidence: 0.59)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4f32898f`
+- Built from commit: `46330ac9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,7 +20,7 @@
 - dependencies
 - CubeTimer.jsx
 - src/lib/solve.js
-- CasePage.jsx
+- App.jsx
 - ui-check.mjs
 - _
 - .oxlintrc.json
@@ -35,26 +35,26 @@
 - colors.js
 - themes/cube/cube.js
 - Layer by Layer — Complete Project Documentation
-- App.jsx
+- src/lib/themeMode.js
 - _
 - t
 - $
 - push
-- e
+- c
 - useTheme
-- Go
+- ru
 - o
 - mobile/src/lib/solve.js
-- Qf
+- lc
 - n
-- c
-- solve.tsx
+- cm
+- settings/index.tsx
 - .forEach
-- mobile/src/lib/cube.js
-- r
+- solve.tsx
+- l
 - react
 - t
-- Bd
+- .add
 - o
 - __expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js
 - PermutationMandala.jsx
@@ -65,82 +65,67 @@
 - is
 - cube3d.ts
 - _layout-454cba9922be8e46c9a81a4d8337e5a0.js
-- jf
-- dh
+- c
+- enqueue
 - f
-- ru
+- tl
 - e
 - n
-- U
+- u
 - solve.js
 - Intuitive.jsx
-- cube-net-editor.tsx
-- H
-- _receiveSignal
-- es
+- mobile/src/lib/cube.js
+- dh
+- ._createEventHandlers
+- blur
 - timer/index.tsx
-- yi
-- c
-- bu
-- di
+- ah
+- u
+- Sr
+- hc
 - dependencies
-- pc
-- al
-- k
-- Iu
-- push
-- .delete
-- kc
-- .__getValue
+- ur
+- ar
+- H
+- es
+- El
+- cubing
+- sd
 - mt
 - Dev Team Guide
-- .__makeNative
 - Danniel's global agent rules
 - OpenCode Skills Integration Guide
 - Design Approval
 - UI Component MCP — On-Demand Toggle & Integration Guide
 - include
-- .get
 - solve-18aa7cc123cf05506911cbea5543c86b.js
 - Skill Reference
 - Mobile-Specific Screens
 - mobile/package.json
-- L
-- sd
-- .has
 - Design Studio
-- src/data/sets.js
 - Prompt: add the "Cube Without Algorithms" lesson to the cube site
-- addEventListener
+- push
 - Qf
-- .setValue
-- lc
 - QA/Review Crew
 - UI Designer
 - reset-project.js
 - Finger-trick-friendly CFOP algorithms
 - devDependencies
 - runAfterInteractions
-- cu
-- yp
 - command
 - Screen Map
 - Layer by Layer — Mobile Porting Brief
 - twisty-player-dom.tsx
 - Prompt: update the cube site's algorithms to finger-trick-friendly choices
 - 3D Cube Visualization — Feasibility Spike
-- me
-- pl
 - mapChildrenToProps
-- Ku
 - _startListeningToNativeValueUpdates
 - mapChildrenToProps
 - Dev Crew
 - Ops/Planning Crew
 - Mobile App Patterns
 - Layer by Layer — Mobile (Expo)
-- _startListeningToNativeValueUpdates
-- __debouncedOnEnd
+- _stopListeningForNativeValueUpdates
 - Debugger
 - Game Dev Crew
 - Game Development
@@ -149,8 +134,6 @@
 - animated-icon.tsx
 - animated-icon.web.tsx
 - make-app-icons.py
-- .__detach
-- fc
 - mcp
 - command
 - graphify
@@ -161,7 +144,6 @@
 - Design Approval
 - Screen Map
 - cross-af1a42c1e44997a83cd52d03edf6fe7d.js
-- .constructor
 - [id]-5bc65b84d39c265e93d5362690779987.js
 - _layout-bd8c3a4fe34c4e82184f3d61f40c15c6.js
 - learn-ff251e8ce34677aa35910cea9c8e8474.js
@@ -195,7 +177,6 @@
 - expo-haptics
 - expo-image
 - expo-linking
-- expo-router
 - expo-splash-screen
 - expo-status-bar
 - expo-symbols
@@ -206,7 +187,6 @@
 - DESIGN-TOKENS.md
 - migration-progress.md
 - Ta
-- Ul
 - back
 - kp
 - wc
@@ -248,7 +228,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (217 total, 46 thin omitted)
+## Communities (196 total, 45 thin omitted)
 
 ### Community 0 - "src/lib/cube.js"
 Cohesion: 0.10
@@ -267,16 +247,16 @@ Cohesion: 0.38
 Nodes (9): aoN(), CubeTimer(), effectiveMs(), FACES, format(), loadJSON(), normalizeHistory(), randomScramble() (+1 more)
 
 ### Community 4 - "src/lib/solve.js"
-Cohesion: 0.08
-Nodes (48): cornerPos, corrupt, cr, cs, FACES, good, N, checkAlts() (+40 more)
+Cohesion: 0.07
+Nodes (52): cornerPos, corrupt, cr, cs, FACES, good, N, checkAlts() (+44 more)
 
-### Community 5 - "CasePage.jsx"
-Cohesion: 0.12
-Nodes (25): CaseCard(), CaseGrid(), INTUITIVE_SEARCH, findCase(), emit(), NEXT, setStatus(), state (+17 more)
+### Community 5 - "App.jsx"
+Cohesion: 0.07
+Nodes (37): App(), defaultThemeSlug, themes, CaseCard(), CaseGrid(), INTUITIVE_SEARCH, NOTATION, TIPS (+29 more)
 
 ### Community 7 - "_"
 Cohesion: 0.00
-Nodes (54): _, aa(), androidResetScreenShadowStateOnOrientationChangeEnabled(), appendBaseUrl(), appendIsInitial(), assert(), backIndex(), cl() (+46 more)
+Nodes (46): _, aa(), androidResetScreenShadowStateOnOrientationChangeEnabled(), appendBaseUrl(), appendIsInitial(), assert(), cleanPath(), configRegExp() (+38 more)
 
 ### Community 8 - ".oxlintrc.json"
 Cohesion: 0.25
@@ -318,93 +298,97 @@ Nodes (3): black, palette, white
 Cohesion: 0.05
 Nodes (39): 10. Build, Run, Verify, 11. Graphify Insights, 12.1 Recommended Product Direction, 12.2 Platform Strategy, 12.3 What to Reuse Directly, 12.4 What Needs Mobile Reimplementation, 12.5 Mobile UX Improvements, 12.6 Suggested Mobile Data/Module Architecture (+31 more)
 
-### Community 28 - "App.jsx"
-Cohesion: 0.10
-Nodes (21): App(), defaultThemeSlug, themes, NOTATION, TIPS, emit(), getThemeMode(), listeners (+13 more)
+### Community 28 - "src/lib/themeMode.js"
+Cohesion: 0.18
+Nodes (13): emit(), getThemeMode(), listeners, mode, MODES, setThemeMode(), subscribe(), THEME_MODES (+5 more)
+
+### Community 29 - "_"
+Cohesion: 0.00
+Nodes (57): _, ao(), appendBaseUrl(), appendIsInitial(), Ch(), cleanPath(), configRegExp(), debugLogging() (+49 more)
 
 ### Community 30 - "t"
-Cohesion: 0.02
-Nodes (25): __addChild(), addEventListener(), Cn(), configureNextLayoutAnimation(), Ea(), f(), fm(), __getNativeTag() (+17 more)
+Cohesion: 0.03
+Nodes (12): Cn(), configureNextLayoutAnimation(), f(), __getAnimatedValue(), getBrowserHistoryForAction(), ka(), linkTo(), mark() (+4 more)
 
 ### Community 31 - "$"
 Cohesion: 0.02
-Nodes (6): $, dt(), G, gt(), ne, xt()
+Nodes (8): $, dt(), G, gt(), ie(), ne, te, xt()
 
 ### Community 32 - "push"
 Cohesion: 0.10
-Nodes (82): D, je(), xe(), a(), ae(), an(), at(), Au() (+74 more)
+Nodes (77): ae(), an(), at(), bd(), be(), bt(), canGoBack(), cd() (+69 more)
 
-### Community 33 - "e"
-Cohesion: 0.06
-Nodes (44): addChangeListener(), ah(), b(), cancel(), canGoBack(), clearInteractionHandle(), computeViewableItems(), create() (+36 more)
+### Community 33 - "c"
+Cohesion: 0.05
+Nodes (55): a(), addChangeListener(), addEventListener(), b(), c(), computeViewableItems(), create(), currentlyFocusedField() (+47 more)
 
 ### Community 34 - "useTheme"
-Cohesion: 0.08
-Nodes (62): algsOf(), CaseScreen(), NotationScreen(), SearchScreen(), matchCase(), SetScreen(), STATUS, styles (+54 more)
+Cohesion: 0.09
+Nodes (58): algsOf(), CaseScreen(), NotationScreen(), SearchScreen(), matchCase(), SetScreen(), STATUS, styles (+50 more)
 
-### Community 35 - "Go"
-Cohesion: 0.08
-Nodes (67): eo(), io(), wl(), ao(), Bo(), co(), cu(), da() (+59 more)
+### Community 35 - "ru"
+Cohesion: 0.06
+Nodes (97): D, eo(), Ga(), io(), ad(), ao(), Au(), Bo() (+89 more)
 
 ### Community 36 - "o"
 Cohesion: 0.05
-Nodes (7): __debouncedOnEnd(), measureInWindow(), o(), start(), __startNativeAnimation(), stop(), unloadAsync()
+Nodes (8): __debouncedOnEnd(), getState(), measureInWindow(), o(), start(), __startNativeAnimation(), stop(), unloadAsync()
 
 ### Community 37 - "mobile/src/lib/solve.js"
-Cohesion: 0.08
-Nodes (58): CaseImage, FirstTwoLayers(), isLLPiece(), LastLayer(), PAIR, VIEW, OLL, OLL_WIKI (+50 more)
+Cohesion: 0.09
+Nodes (47): OLL, OLL_WIKI, PLL, PLL_WIKI, applyAlg(), moveToString(), normalize(), altFor() (+39 more)
 
-### Community 38 - "Qf"
+### Community 38 - "lc"
 Cohesion: 0.06
-Nodes (60): Bf(), Vf(), ad(), Af(), Ba(), bc(), bf(), bm() (+52 more)
+Nodes (55): ac(), al(), ap(), as(), bs(), cc(), Cf(), cs() (+47 more)
 
 ### Community 39 - "n"
-Cohesion: 0.05
-Nodes (11): _cancelLongPressDelayTimeout(), currentlyFocusedField(), easing(), fetchThenEvalAsync(), getSize(), load(), measureLayout(), n() (+3 more)
+Cohesion: 0.04
+Nodes (14): backIndex(), componentWillUnmount(), easing(), getInitialState(), getSize(), load(), n(), __onAnimatedValueUpdateReceived() (+6 more)
 
-### Community 40 - "c"
-Cohesion: 0.05
-Nodes (42): ac(), am(), c(), cm(), componentWillUnmount(), current(), dd(), dm() (+34 more)
+### Community 40 - "cm"
+Cohesion: 0.25
+Nodes (11): am(), cm(), dm(), lm(), Mm(), Nm(), om(), pm() (+3 more)
 
-### Community 41 - "solve.tsx"
+### Community 41 - "settings/index.tsx"
 Cohesion: 0.07
-Nodes (44): FACES, PAINTS, PHASE_INFO, COLOR_PRESETS, SettingsScreen(), TECH, cell(), Face() (+36 more)
+Nodes (44): COLOR_PRESETS, SettingsScreen(), TECH, cell(), Face(), lerp(), Pt, FieldLabel() (+36 more)
 
 ### Community 42 - ".forEach"
+Cohesion: 0.10
+Nodes (55): ah(), ar(), Ba(), bn(), br(), cr(), Dn(), dr() (+47 more)
+
+### Community 43 - "solve.tsx"
+Cohesion: 0.10
+Nodes (35): CrossScreen(), EXAMPLES, FACES, randomScramble(), STEPS, TIPS, FACES, PAINTS (+27 more)
+
+### Community 44 - "l"
 Cohesion: 0.13
-Nodes (48): Or(), ar(), bn(), br(), cr(), dr(), ei(), en() (+40 more)
-
-### Community 43 - "mobile/src/lib/cube.js"
-Cohesion: 0.06
-Nodes (48): CrossScreen(), EXAMPLES, FACES, randomScramble(), STEPS, TIPS, randomScramble(), SolveScreen() (+40 more)
-
-### Community 44 - "r"
-Cohesion: 0.11
-Nodes (37): A(), appendIsInitial(), b(), cleanPath(), configRegExp(), _dispatchEvent(), E(), Ga() (+29 more)
+Nodes (28): A(), b(), currentlyFocusedField(), E(), emit(), emitChange(), getStateForAction(), hideAsync() (+20 more)
 
 ### Community 45 - "react"
-Cohesion: 0.08
-Nodes (28): { installCrashCapture, saveLastCrash }, RootLayout(), BootErrorBoundary, Props, State, BootScreen(), CrashReport(), Props (+20 more)
+Cohesion: 0.07
+Nodes (30): { installCrashCapture, saveLastCrash }, RootLayout(), BootErrorBoundary, Props, State, BootScreen(), CrashReport(), Props (+22 more)
 
 ### Community 46 - "t"
-Cohesion: 0.07
-Nodes (6): configureNextLayoutAnimation(), mark(), s(), t(), _updateGestureStateOnMove(), vibrate()
+Cohesion: 0.05
+Nodes (12): addChangeListener(), componentWillUnmount(), configureNextLayoutAnimation(), getSize(), getStateForDeclaredRoutes(), insert(), load(), ps() (+4 more)
 
-### Community 47 - "Bd"
-Cohesion: 0.06
-Nodes (43): ah(), ar(), Bd(), bh(), cr(), dt(), eh(), Er() (+35 more)
+### Community 47 - ".add"
+Cohesion: 0.09
+Nodes (23): bh(), bp(), bu(), cd(), clearInteractionHandle(), create(), createInteractionHandle(), eh() (+15 more)
 
 ### Community 48 - "o"
-Cohesion: 0.08
-Nodes (5): deviceName(), enabled(), o(), prefetch(), resetViewableIndices()
+Cohesion: 0.06
+Nodes (9): computeViewableItems(), __debouncedOnEnd(), measureInWindow(), o(), onUpdate(), _onUpdateSync(), start(), __startNativeAnimation() (+1 more)
 
 ### Community 49 - "__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js"
 Cohesion: 0.13
 Nodes (39): a(), applyWithGuard(), assert(), c(), d(), e(), f(), g() (+31 more)
 
 ### Community 50 - "PermutationMandala.jsx"
-Cohesion: 0.09
-Nodes (34): cycleSet(), exact, pieces(), CycleLab(), toPlainMoves(), CENTRE, FACE_OF, HOME_FACE (+26 more)
+Cohesion: 0.10
+Nodes (33): cycleSet(), exact, pieces(), CycleLab(), toPlainMoves(), CENTRE, FACE_OF, HOME_FACE (+25 more)
 
 ### Community 51 - "oc-delegate.mjs"
 Cohesion: 0.11
@@ -412,11 +396,11 @@ Nodes (39): BASE, buildBrief(), BUILTIN_CREWS, CREW_ORDER, crewDirs(), diffSnaps
 
 ### Community 52 - "theme.ts"
 Cohesion: 0.08
-Nodes (29): ALL, FINGERS, Hands(), HandShape(), HintRowProps, styles, styles, ThemedText() (+21 more)
+Nodes (27): ALL, FINGERS, Hands(), HandShape(), HintRowProps, styles, styles, ThemedText() (+19 more)
 
 ### Community 53 - "n"
 Cohesion: 0.10
-Nodes (18): b(), c(), f(), h(), k(), loadAsync(), n, O() (+10 more)
+Nodes (21): b(), c(), f(), getLoadedFonts(), h(), i(), j(), k() (+13 more)
 
 ### Community 54 - "expo"
 Cohesion: 0.05
@@ -424,123 +408,99 @@ Nodes (37): backgroundColor, backgroundImage, foregroundImage, monochromeImage, 
 
 ### Community 55 - "is"
 Cohesion: 0.11
-Nodes (37): ce(), de(), fe(), ie(), ke(), pe(), te, ea() (+29 more)
+Nodes (34): al(), as(), bs(), ea(), Ec(), Gl(), go(), Ha() (+26 more)
 
 ### Community 56 - "cube3d.ts"
-Cohesion: 0.10
-Nodes (17): ALL, Anim, axisName(), BOOT_ALG, BOOT_SETUP, createCanvasShim(), CubeEngine, FACE_MATS (+9 more)
+Cohesion: 0.09
+Nodes (20): ALL, Anim, axisName(), BOOT_ALG, BOOT_SETUP, createCanvasShim(), CubeColors, CubeEngine (+12 more)
 
 ### Community 57 - "_layout-454cba9922be8e46c9a81a4d8337e5a0.js"
 Cohesion: 0.11
 Nodes (24): current(), d(), e(), getInitialState(), getIsInitial(), getKey(), getRehydratedState(), getState() (+16 more)
 
-### Community 58 - "jf"
-Cohesion: 0.08
-Nodes (35): re, ad(), an(), cd(), ct(), Df(), ed(), en() (+27 more)
+### Community 58 - "c"
+Cohesion: 0.05
+Nodes (53): Bd(), bm(), c(), cancel(), ct(), Df(), di(), dt() (+45 more)
 
-### Community 59 - "dh"
-Cohesion: 0.08
-Nodes (34): Gm(), kh(), nh(), ap(), bs(), cancelTasks(), dh(), ds() (+26 more)
+### Community 59 - "enqueue"
+Cohesion: 0.22
+Nodes (10): cancelTasks(), ds(), enqueue(), enqueueTasks(), _genPromise(), _getCurrentQueue(), hasTasksToProcess(), processNext() (+2 more)
 
 ### Community 60 - "f"
-Cohesion: 0.09
-Nodes (8): f(), getBrowserHistoryForAction(), getInitialURL(), getStateForRouteFocus(), Hf(), linkTo(), measure(), t
+Cohesion: 0.04
+Nodes (11): __addChild(), f(), getInitialURL(), __getNativeTag(), getStateForRouteFocus(), getStateFromPath(), __onAnimatedValueUpdateReceived(), __removeChild() (+3 more)
 
-### Community 61 - "ru"
-Cohesion: 0.12
-Nodes (29): al(), bu(), Ca(), Ef(), El(), eu(), Gl(), gu() (+21 more)
+### Community 61 - "tl"
+Cohesion: 0.14
+Nodes (18): cl(), Ef(), fm(), il(), iu(), Kl(), ll(), ol() (+10 more)
 
 ### Community 62 - "e"
 Cohesion: 0.10
 Nodes (27): a(), _cancelLongPressDelayTimeout(), e(), _endHighlight(), _getDistanceBetweenPoints(), _handleDelay(), _handleLongDelay(), _performSideEffectsForTransition() (+19 more)
 
 ### Community 63 - "n"
-Cohesion: 0.09
-Nodes (3): easing(), measureInWindow(), n()
+Cohesion: 0.08
+Nodes (4): easing(), ii(), n(), oi()
 
-### Community 64 - "U"
-Cohesion: 0.13
-Nodes (4): cancel(), __getNativeTag(), getStateFromPath(), U()
+### Community 64 - "u"
+Cohesion: 0.04
+Nodes (17): __addChild(), cancel(), clearInteractionHandle(), createInteractionHandle(), current(), Ea(), ec(), Eo() (+9 more)
 
 ### Community 65 - "solve.js"
 Cohesion: 0.13
 Nodes (23): AXIS, CROSS, distTable(), enc(), FACES, homeIdsByPos, idaSolve(), IDENTITY (+15 more)
 
 ### Community 66 - "Intuitive.jsx"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (17): AlgLine(), InlineText(), renderInline(), CLUSTERS, dots(), PermutationCircles(), RINGS, TryOnCube() (+9 more)
 
-### Community 67 - "cube-net-editor.tsx"
-Cohesion: 0.13
-Nodes (21): cell(), cellSizeFor(), CENTER, CubeNetEditor(), Face, FaceNet(), FACES, faceSize() (+13 more)
+### Community 67 - "mobile/src/lib/cube.js"
+Cohesion: 0.07
+Nodes (46): FirstTwoLayers(), isLLPiece(), LastLayer(), PAIR, VIEW, cell(), cellSizeFor(), CENTER (+38 more)
 
-### Community 68 - "H"
-Cohesion: 0.12
-Nodes (9): appendBaseUrl(), emit(), fixCurrentParams(), getParamName(), getPathWithConventionsCollapsed(), goBack(), H(), insert() (+1 more)
+### Community 68 - "dh"
+Cohesion: 0.16
+Nodes (16): Gm(), kh(), bf(), bm(), dh(), fd(), fh(), ih() (+8 more)
 
-### Community 69 - "_receiveSignal"
-Cohesion: 0.10
-Nodes (21): _endHighlight(), _getDistanceBetweenPoints(), _handleDelay(), _handleLongDelay(), _performSideEffectsForTransition(), _receiveSignal(), _savePressInLocation(), _startHighlight() (+13 more)
-
-### Community 70 - "es"
-Cohesion: 0.14
-Nodes (20): am(), ap(), blur(), blurTextInput(), cm(), em(), es(), im() (+12 more)
+### Community 69 - "._createEventHandlers"
+Cohesion: 0.09
+Nodes (22): _cancelLongPressDelayTimeout(), _endHighlight(), _getDistanceBetweenPoints(), _handleDelay(), _handleLongDelay(), _performSideEffectsForTransition(), _receiveSignal(), _savePressInLocation() (+14 more)
 
 ### Community 71 - "timer/index.tsx"
 Cohesion: 0.25
 Nodes (18): haptic(), StatCard(), TimerScreen(), aoN(), bestAverage(), bestOf(), effectiveMs(), FACES (+10 more)
 
-### Community 72 - "yi"
-Cohesion: 0.14
-Nodes (19): ba(), bi(), bl(), ci(), ei(), ki(), km(), lo() (+11 more)
+### Community 72 - "ah"
+Cohesion: 0.07
+Nodes (40): ah(), ai(), ba(), bi(), ci(), cl(), dl(), ei() (+32 more)
 
-### Community 73 - "c"
-Cohesion: 0.13
-Nodes (7): c(), g(), Ha(), qa(), setParams(), uo(), Va()
+### Community 74 - "Sr"
+Cohesion: 0.29
+Nodes (8): cr(), Er(), hr(), mr(), Nr(), Sr(), wr(), zr()
 
-### Community 74 - "bu"
-Cohesion: 0.22
-Nodes (18): aa(), ao(), bo(), bu(), El(), gu(), hu(), ju() (+10 more)
-
-### Community 75 - "di"
-Cohesion: 0.16
-Nodes (18): ai(), di(), fi(), gi(), hi(), ii(), li(), mi() (+10 more)
+### Community 75 - "hc"
+Cohesion: 0.50
+Nodes (8): dc(), gc(), hc(), jf(), la(), mc(), pc(), vc()
 
 ### Community 76 - "dependencies"
 Cohesion: 0.12
-Nodes (17): expo, expo-glass-effect, dependencies, cubing, expo, expo-glass-effect, @react-native-async-storage/async-storage, react-native-gesture-handler (+9 more)
+Nodes (17): expo, expo-glass-effect, expo-router, dependencies, expo, expo-glass-effect, expo-router, @react-native-async-storage/async-storage (+9 more)
 
-### Community 77 - "pc"
-Cohesion: 0.19
-Nodes (15): ac(), bp(), Cc(), Ch(), co(), dc(), dm(), ds() (+7 more)
+### Community 77 - "ur"
+Cohesion: 0.67
+Nodes (3): kt(), lr(), ur()
 
-### Community 78 - "al"
-Cohesion: 0.20
-Nodes (17): al(), as(), bs(), Cp(), Ec(), ks(), ll(), Nc() (+9 more)
+### Community 79 - "H"
+Cohesion: 0.12
+Nodes (30): ae, be(), ce(), de(), fe(), ge(), he(), je() (+22 more)
 
-### Community 79 - "k"
-Cohesion: 0.20
-Nodes (11): le(), se(), ae(), canGoBack(), d(), k(), ke(), Se() (+3 more)
+### Community 80 - "es"
+Cohesion: 0.05
+Nodes (68): am(), bl(), bo(), ca(), co(), cu(), da(), du() (+60 more)
 
-### Community 80 - "Iu"
-Cohesion: 0.16
-Nodes (16): ca(), da(), du(), eu(), fa(), fu(), Iu(), jo() (+8 more)
-
-### Community 81 - "push"
-Cohesion: 0.13
-Nodes (11): computeViewableItems(), focus(), focusTextInput(), __getNativeAnimationConfig(), np(), _onUpdateSync(), push(), Rp() (+3 more)
-
-### Community 82 - ".delete"
-Cohesion: 0.17
-Nodes (6): addChangeListener(), clearInteractionHandle(), Hn(), md(), ym(), Ze()
-
-### Community 83 - "kc"
-Cohesion: 0.18
-Nodes (14): Bc(), bn(), Dn(), fm(), fs(), gc(), hs(), kc() (+6 more)
-
-### Community 84 - ".__getValue"
-Cohesion: 0.15
-Nodes (7): create(), createInteractionHandle(), __getAnimatedValue(), __getChildren(), _initializeGestureState(), __onAnimatedValueUpdateReceived(), toJSON()
+### Community 83 - "sd"
+Cohesion: 0.06
+Nodes (52): re, ac(), ad(), an(), Bc(), bn(), Cc(), Cp() (+44 more)
 
 ### Community 85 - "mt"
 Cohesion: 0.42
@@ -570,10 +530,6 @@ Nodes (12): Crew ownership, Enabling / disabling on demand, Files & locations, P
 Cohesion: 0.15
 Nodes (12): compilerOptions, paths, strict, extends, include, @/assets/*, ./assets/*, expo-env.d.ts (+4 more)
 
-### Community 93 - ".get"
-Cohesion: 0.17
-Nodes (6): debugLogging(), emitChange(), fetchThenEvalAsync(), iosOrientationInheritanceFixEnabled(), synchronousHeaderSubviewUpdatesEnabled(), synchronousScreenUpdatesEnabled()
-
 ### Community 94 - "solve-18aa7cc123cf05506911cbea5543c86b.js"
 Cohesion: 0.30
 Nodes (9): A(), b(), c(), e(), L(), T(), v(), w() (+1 more)
@@ -590,45 +546,21 @@ Nodes (12): Chat/Messaging Screen, Checkout/Payment Screen, Detail/Item Screen, 
 Cohesion: 0.17
 Nodes (11): main, name, private, scripts, android, ios, lint, reset-project (+3 more)
 
-### Community 98 - "L"
-Cohesion: 0.29
-Nodes (5): getLoadedFonts(), i(), j(), L(), w()
-
-### Community 99 - "sd"
-Cohesion: 0.25
-Nodes (11): dd(), ic(), Je(), kp(), ls(), sd(), Tl(), uc() (+3 more)
-
-### Community 100 - ".has"
-Cohesion: 0.22
-Nodes (3): getStateForDeclaredRoutes(), I(), queryCache()
-
 ### Community 102 - "Design Studio"
 Cohesion: 0.18
 Nodes (10): Catalog archive (reference, not loaded), Design Studio, Role, Rules, SEO pack, Skill packs (load when the task matches), Skills you command (load via the skill tool), UI component workflow (see skills/ui-component-integration.md) (+2 more)
-
-### Community 103 - "src/data/sets.js"
-Cohesion: 0.22
-Nodes (8): OLL, OLL_WIKI, PLL, PLL_WIKI, ADV_F2L, ALL_CASES, F2L, SETS
 
 ### Community 104 - "Prompt: add the "Cube Without Algorithms" lesson to the cube site"
 Cohesion: 0.20
 Nodes (9): Appendix: the complete lesson page (source of truth), Prompt: add the "Cube Without Algorithms" lesson to the cube site, Rules, Step 1: Learn the project first, Step 2: Route and navigation, Step 3: Content as data, Step 4: Components, Step 5: Tests (must pass) (+1 more)
 
-### Community 105 - "addEventListener"
-Cohesion: 0.27
-Nodes (10): addEventListener(), bm(), lm(), op(), Pp(), Qm(), removeEventListener(), rm() (+2 more)
+### Community 105 - "push"
+Cohesion: 0.12
+Nodes (23): addEventListener(), addListener(), ap(), cm(), Dp(), Dr(), fp(), fr() (+15 more)
 
 ### Community 106 - "Qf"
-Cohesion: 0.29
-Nodes (10): Af(), fd(), Gf(), Kf(), Mf(), mu(), Qf(), Rf() (+2 more)
-
-### Community 107 - ".setValue"
-Cohesion: 0.20
-Nodes (3): jn(), start(), __startNativeAnimation()
-
-### Community 108 - "lc"
-Cohesion: 0.36
-Nodes (9): cs(), Fc(), getSize(), ka(), lc(), load(), oc(), Tc() (+1 more)
+Cohesion: 0.11
+Nodes (25): aa(), Af(), Bf(), dd(), fd(), Gf(), gu(), Je() (+17 more)
 
 ### Community 109 - "QA/Review Crew"
 Cohesion: 0.20
@@ -654,14 +586,6 @@ Nodes (9): eslint, eslint-config-expo, devDependencies, eslint, eslint-config-ex
 Cohesion: 0.25
 Nodes (9): cancelTasks(), enqueue(), enqueueTasks(), _genPromise(), _getCurrentQueue(), hasTasksToProcess(), processNext(), runAfterInteractions() (+1 more)
 
-### Community 115 - "cu"
-Cohesion: 0.22
-Nodes (9): componentWillUnmount(), cu(), Dr(), ps(), rc(), shouldComponentUpdate(), Tr(), uu() (+1 more)
-
-### Community 116 - "yp"
-Cohesion: 0.22
-Nodes (9): Dp(), Gp(), gs(), ns(), wc(), xp(), yc(), yp() (+1 more)
-
 ### Community 117 - "command"
 Cohesion: 0.22
 Nodes (9): command, playwright, command, enabled, type, npx, @playwright/mcp@latest, @upstash/context7-mcp (+1 more)
@@ -686,29 +610,17 @@ Nodes (7): Checks before you open the PR, Data (all algorithms verified against 
 Cohesion: 0.25
 Nodes (7): 3D Cube Visualization — Feasibility Spike, Acceptance criteria for spike, Constraints, Goal, Integration points, Options, Recommendation
 
-### Community 123 - "me"
-Cohesion: 0.36
-Nodes (8): ae, be(), ge(), he(), me(), ve(), we(), ye()
-
-### Community 124 - "pl"
-Cohesion: 0.39
-Nodes (8): cl(), dl(), fl(), hl(), ml(), pl(), ro(), xi()
-
 ### Community 125 - "mapChildrenToProps"
-Cohesion: 0.25
-Nodes (7): flattenArrayTypeChildren(), init(), mapArrayTypeChildrenToProps(), mapChildrenToProps(), mapNestedChildrenToProps(), mapObjectTypeChildren(), warnOnInvalidChildren()
-
-### Community 126 - "Ku"
-Cohesion: 0.29
-Nodes (8): ia(), Ku(), Po(), Qu(), tm(), ua(), Wu(), ia()
+Cohesion: 0.33
+Nodes (6): flattenArrayTypeChildren(), mapArrayTypeChildrenToProps(), mapChildrenToProps(), mapNestedChildrenToProps(), mapObjectTypeChildren(), warnOnInvalidChildren()
 
 ### Community 127 - "_startListeningToNativeValueUpdates"
-Cohesion: 0.29
-Nodes (7): addListener(), hasListeners(), __makeNative(), __onAnimatedValueUpdateReceived(), removeAllListeners(), _startListeningToNativeValueUpdates(), _stopListeningForNativeValueUpdates()
+Cohesion: 0.33
+Nodes (6): addListener(), hasListeners(), __makeNative(), removeAllListeners(), _startListeningToNativeValueUpdates(), _stopListeningForNativeValueUpdates()
 
 ### Community 128 - "mapChildrenToProps"
-Cohesion: 0.25
-Nodes (7): flattenArrayTypeChildren(), init(), mapArrayTypeChildrenToProps(), mapChildrenToProps(), mapNestedChildrenToProps(), mapObjectTypeChildren(), warnOnInvalidChildren()
+Cohesion: 0.33
+Nodes (6): flattenArrayTypeChildren(), mapArrayTypeChildrenToProps(), mapChildrenToProps(), mapNestedChildrenToProps(), mapObjectTypeChildren(), warnOnInvalidChildren()
 
 ### Community 129 - "Dev Crew"
 Cohesion: 0.25
@@ -726,13 +638,9 @@ Nodes (8): Infinite Scroll, Mobile App Patterns, Mobile Navigation Patterns, Mob
 Cohesion: 0.29
 Nodes (6): Building with EAS, Commands, Expo has changed — do not trust your training data, Layer by Layer — Mobile (Expo), Navigation & Routing, Rules
 
-### Community 133 - "_startListeningToNativeValueUpdates"
-Cohesion: 0.33
-Nodes (6): addListener(), hasListeners(), __makeNative(), removeAllListeners(), _startListeningToNativeValueUpdates(), _stopListeningForNativeValueUpdates()
-
-### Community 134 - "__debouncedOnEnd"
-Cohesion: 0.38
-Nodes (3): __debouncedOnEnd(), onUpdate(), stop()
+### Community 133 - "_stopListeningForNativeValueUpdates"
+Cohesion: 0.40
+Nodes (4): hasListeners(), __makeNative(), removeAllListeners(), _stopListeningForNativeValueUpdates()
 
 ### Community 135 - "Debugger"
 Cohesion: 0.29
@@ -765,10 +673,6 @@ Nodes (4): glowKeyframe, keyframe, logoKeyframe, styles
 ### Community 142 - "make-app-icons.py"
 Cohesion: 0.53
 Nodes (5): Image, draw_mark(), main(), Generate EAS-ready Layer by Layer icons from the website favicon mark., save()
-
-### Community 144 - "fc"
-Cohesion: 0.33
-Nodes (6): as(), fc(), focus(), focusTextInput(), fs(), gm()
 
 ### Community 145 - "mcp"
 Cohesion: 0.33
@@ -827,8 +731,8 @@ Cohesion: 0.60
 Nodes (3): j(), S(), T()
 
 ### Community 160 - "ci"
-Cohesion: 0.40
-Nodes (5): ci(), di(), gi(), hi(), yi()
+Cohesion: 0.50
+Nodes (4): ci(), gi(), hi(), yi()
 
 ### Community 161 - "blender"
 Cohesion: 0.40
@@ -889,16 +793,16 @@ Nodes (3): computeBlankness(), deactivateAndFlush(), _resetData()
 ## Knowledge Gaps
 - **665 isolated node(s):** `$schema`, `oxc`, `react/rules-of-hooks`, `warn`, `G` (+660 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **46 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **45 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `_` connect `_` to `mapChildrenToProps`, `fc`, `t`, `push`, `e`, `ci`, `Go`, `o`, `Qf`, `n`, `c`, `.forEach`, `applyWithGuard`, `blur`, `deactivateAndFlush`, `is`, `dh`, `ru`, `_receiveSignal`, `back`, `kp`, `wc`, `Ku`, `_startListeningToNativeValueUpdates`?**
+- **Why does `_` connect `_` to `mapChildrenToProps`, `t`, `push`, `c`, `ci`, `ru`, `o`, `lc`, `n`, `cm`, `.forEach`, `applyWithGuard`, `blur`, `deactivateAndFlush`, `is`, `enqueue`, `tl`, `u`, `dh`, `._createEventHandlers`, `back`, `kp`, `hc`, `wc`, `es`, `El`, `sd`, `Qf`, `_startListeningToNativeValueUpdates`?**
   _High betweenness centrality (0.326) - this node is a cross-community bridge._
-- **Why does `_` connect `_` to `_startListeningToNativeValueUpdates`, `__debouncedOnEnd`, `.__detach`, `.constructor`, `Go`, `Qf`, `.forEach`, `r`, `t`, `Bd`, `deactivateAndFlush`, `o`, `is`, `jf`, `dh`, `f`, `n`, `U`, `H`, `es`, `yi`, `c`, `bu`, `di`, `Ta`, `pc`, `al`, `k`, `Iu`, `push`, `.delete`, `kc`, `.__getValue`, `mt`, `.__makeNative`, `.get`, `sd`, `.has`, `addEventListener`, `Qf`, `.setValue`, `lc`, `runAfterInteractions`, `cu`, `yp`, `Ul`, `pl`, `mapChildrenToProps`, `Ku`?**
+- **Why does `_` connect `_` to `_stopListeningForNativeValueUpdates`, `ru`, `l`, `t`, `.add`, `deactivateAndFlush`, `o`, `is`, `c`, `f`, `n`, `dh`, `blur`, `ah`, `Ta`, `Sr`, `ur`, `ar`, `H`, `es`, `sd`, `mt`, `push`, `Qf`, `runAfterInteractions`, `mapChildrenToProps`?**
   _High betweenness centrality (0.249) - this node is a cross-community bridge._
-- **Why does `react` connect `react` to `src/lib/cube.js`, `useTheme`, `cube-net-editor.tsx`, `Intuitive.jsx`, `mobile/src/lib/solve.js`, `CasePage.jsx`, `timer/index.tsx`, `.oxlintrc.json`, `solve.tsx`, `src/lib/cubeColors.js`, `mobile/src/lib/cube.js`, `animated-icon.tsx`, `CubeTimer.jsx`, `PermutationMandala.jsx`, `theme.ts`, `twisty-player-dom.tsx`, `App.jsx`?**
+- **Why does `react` connect `react` to `src/lib/cube.js`, `useTheme`, `mobile/src/lib/cube.js`, `Intuitive.jsx`, `App.jsx`, `CubeTimer.jsx`, `timer/index.tsx`, `.oxlintrc.json`, `settings/index.tsx`, `src/lib/cubeColors.js`, `solve.tsx`, `animated-icon.tsx`, `PermutationMandala.jsx`, `theme.ts`, `twisty-player-dom.tsx`, `src/lib/themeMode.js`?**
   _High betweenness centrality (0.134) - this node is a cross-community bridge._
 - **What connects `$schema`, `oxc`, `react/rules-of-hooks` to the rest of the system?**
   _665 weakly-connected nodes found - possible documentation gaps or missing edges._

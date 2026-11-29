@@ -17,26 +17,41 @@ const DOT = 4.1;
 // (F/S/B) upper-right, the y-group (U/E/D) at the bottom. This is exactly how
 // the reel's mandala is drawn — and every coloured dot sits on a CROSSING of
 // two families, never floating between the lines.
-const Rc = 55;                       // family centre ← mandala centre
-const RAD = [70, 88, 106];           // the three circles of each family (by layer: −1,0,+1)
+export const Rc = 55;                       // family centre ← mandala centre
+export const RAD = [70, 88, 106];           // the three circles of each family (by layer: −1,0,+1)
 const deg = (d) => (d * Math.PI) / 180;
-const Xc = [C + Rc * Math.cos(deg(210)), C + Rc * Math.sin(deg(210))];
-const Yc = [C + Rc * Math.cos(deg(90)), C + Rc * Math.sin(deg(90))];
-const Zc = [C + Rc * Math.cos(deg(330)), C + Rc * Math.sin(deg(330))];
-const CENTRE = [Xc, Yc, Zc];         // group centre indexed by axis (0=x,1=y,2=z)
-const SET_CENTRES = CENTRE;          // drawn + used for the move flash
-const SET_RADII = RAD;
+export const Xc = [C + Rc * Math.cos(deg(210)), C + Rc * Math.sin(deg(210))];
+export const Yc = [C + Rc * Math.cos(deg(90)), C + Rc * Math.sin(deg(90))];
+export const Zc = [C + Rc * Math.cos(deg(330)), C + Rc * Math.sin(deg(330))];
+export const CENTRE = [Xc, Yc, Zc];         // group centre indexed by axis (0=x,1=y,2=z)
+export const SET_CENTRES = CENTRE;          // drawn + used for the move flash
+export const SET_RADII = RAD;
 
 // Outward normal → face letter (matches lib/permutation.js).
 const FACE_OF = { "1,0,0": "R", "-1,0,0": "L", "0,1,0": "U", "0,-1,0": "D", "0,0,1": "F", "0,0,-1": "B" };
 
 // Which circle lights up for a move: its axis picks the family, its layer picks
 // the radius (coord −1/0/+1 → inner/middle/outer).
-const MOVE_CIRCLE = {
+export const MOVE_CIRCLE = {
   R: [0, 2], M: [0, 1], L: [0, 0], // x-group
   U: [1, 2], E: [1, 1], D: [1, 0], // y-group
   F: [2, 2], S: [2, 1], B: [2, 0], // z-group
 };
+
+// All circles affected by a move base. Rotations turn every layer of an axis;
+// wide moves turn two layers; face/slice moves turn one.
+export function circlesForBase(base) {
+  const b = base?.[0];
+  if (!b) return [];
+  if ("xyz".includes(b)) {
+    const axis = b === "x" ? 0 : b === "y" ? 1 : 2;
+    return [[axis, 0], [axis, 1], [axis, 2]];
+  }
+  const wide = { r: [0, 2, 0, 1], l: [0, 0, 0, 1], u: [1, 2, 1, 1], d: [1, 0, 1, 1], f: [2, 2, 2, 1], b: [2, 0, 2, 1] };
+  if (wide[b]) { const [a1, r1, a2, r2] = wide[b]; return [[a1, r1], [a2, r2]]; }
+  const mc = MOVE_CIRCLE[b] || MOVE_CIRCLE[b.toUpperCase()];
+  return mc ? [mc] : [];
+}
 
 // The two intersection points of two circles.
 function intersect(c0, r0, c1, r1) {
@@ -81,7 +96,15 @@ function nodesAfter(moves, k) {
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export default function PermutationMandala({ alg, initialSpeed = 1 }) {
+export default function PermutationMandala({
+  alg,
+  initialSpeed = 1,
+  cubeCompact = true,
+  showSequence = true,
+  highlightBase = null,
+  onIndexChange = null,
+  className = "",
+}) {
   const cubeColors = useCubeColors();
   const moves = useMemo(() => { try { return parse(alg); } catch { return []; } }, [alg]);
   const tokens = useMemo(() => alg.trim().split(/\s+/).filter(Boolean), [alg]);
@@ -95,7 +118,10 @@ export default function PermutationMandala({ alg, initialSpeed = 1 }) {
   }, [moves, total]);
 
   const [index, setIndex] = useState(0);
-  const onIndex = useCallback((i) => setIndex(i), []);
+  const onIndex = useCallback((i) => {
+    setIndex(i);
+    onIndexChange?.(i);
+  }, [onIndexChange]);
   const [pos, setPos] = useState(() => steps[0]);
   const [flash, setFlash] = useState(null);   // the circle to light up this move
   const [trails, setTrails] = useState([]);   // colour streaks along the arc
@@ -175,19 +201,25 @@ export default function PermutationMandala({ alg, initialSpeed = 1 }) {
 
   const atEnd = index >= total;
   const current = atEnd ? tokens[total - 1] : tokens[index];
+  const highlights = useMemo(() => {
+    if (!highlightBase) return [];
+    return circlesForBase(highlightBase).map(([si, ri]) => ({
+      x: SET_CENTRES[si][0], y: SET_CENTRES[si][1], r: SET_RADII[ri], key: `${si}-${ri}`,
+    }));
+  }, [highlightBase]);
 
   return (
-    <div className="mandala">
+    <div className={`mandala${className ? ` ${className}` : ""}`}>
       <div className="mandala__cube">
         <CubePlayer
           key={alg} alg={alg} anchor="start" stickering="full"
-          autoLoop compact onIndex={onIndex} initialSpeed={initialSpeed}
+          autoLoop compact={cubeCompact} onIndex={onIndex} initialSpeed={initialSpeed}
         />
       </div>
 
       <div className="mandala__viz">
         <div className="mandala__meta" aria-hidden="true">
-          <span className="mandala__move">{current}</span>
+          <span className="mandala__move">{current || "—"}</span>
           <span className="mandala__count">{Math.min(index, total)} / {total}</span>
         </div>
 
@@ -201,6 +233,12 @@ export default function PermutationMandala({ alg, initialSpeed = 1 }) {
                 <circle key={`${si}-${ri}`} cx={x.toFixed(1)} cy={y.toFixed(1)} r={r} />
               )))}
           </g>
+          {highlights.map((h) => (
+            <circle
+              key={h.key} className="mandala__highlight" fill="none"
+              cx={h.x.toFixed(1)} cy={h.y.toFixed(1)} r={h.r}
+            />
+          ))}
           {flash && (
             <circle
               key={flash.key} className="mandala__flash" fill="none"
@@ -220,11 +258,13 @@ export default function PermutationMandala({ alg, initialSpeed = 1 }) {
           </g>
         </svg>
 
-        <ol className="mandala__seq" aria-label="Scramble so far">
-          {tokens.map((t, i) => (
-            <li key={i} className={`mandala__tok${i < index ? " is-done" : ""}${i === index && !atEnd ? " is-next" : ""}`}>{t}</li>
-          ))}
-        </ol>
+        {showSequence && (
+          <ol className="mandala__seq" aria-label="Scramble so far">
+            {tokens.map((t, i) => (
+              <li key={i} className={`mandala__tok${i < index ? " is-done" : ""}${i === index && !atEnd ? " is-next" : ""}`}>{t}</li>
+            ))}
+          </ol>
+        )}
       </div>
     </div>
   );

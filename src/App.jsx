@@ -21,6 +21,7 @@ import Solve from "./pages/Solve.jsx";
 import CubeTimer from "./pages/CubeTimer.jsx";
 import Settings from "./pages/Settings.jsx";
 import Intuitive from "./pages/Intuitive.jsx";
+import Mandala from "./pages/Mandala.jsx";
 
 function SearchBox() {
   const nav = useNavigate();
@@ -59,6 +60,7 @@ function Shell() {
   }, [navOpen]);
   const steps = [
     { path: "/notation", title: "Notation", sub: "Moves & finger tricks" },
+    { path: "/mandala", title: "Mandala", sub: "Permutation simulator" },
     { path: "/cross", title: "Cross", sub: "Build the white cross" },
     ...SETS.map((s) => ({ path: s.path, title: s.title, sub: s.subtitle })),
     { path: "/intuitive", title: "Without Algs", sub: "Solve by understanding" },
@@ -106,6 +108,7 @@ function Shell() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/notation" element={<Notation />} />
+            <Route path="/mandala" element={<Mandala />} />
             <Route path="/cross" element={<Cross />} />
             {SETS.map((s) => <Route key={s.id} path={s.path} element={<AlgSet set={s} />} />)}
             <Route path="/intuitive" element={<Intuitive />} />
