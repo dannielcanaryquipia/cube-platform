@@ -33,7 +33,7 @@
   --muted: #9aa3ae;
   --line: #2d3642;
   --accent: #52b79a;
-  --accent-ink: #0d1a16;
+  --accent-ink: #ffffff;
   --accent-soft: #1d3a33;
   --learning: #e5b04a;
   --learned: #52b79a;
@@ -51,7 +51,7 @@
     --muted: #9aa3ae;
     --line: #2d3642;
     --accent: #52b79a;
-    --accent-ink: #0d1a16;
+    --accent-ink: #ffffff;
     --accent-soft: #1d3a33;
     --learning: #e5b04a;
     --learned: #52b79a;
@@ -80,7 +80,7 @@ code, .mono { font-family: var(--mono); }
 
 /* Layout */
 .shell { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
-.side { position: sticky; top: 0; height: 100vh; padding: 22px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; scrollbar-gutter: stable; overscroll-behavior: contain; }
+.side { position: sticky; top: 0; height: 100vh; min-height: 0; overflow-y: auto; padding: 22px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px; scrollbar-gutter: stable; overscroll-behavior: contain; }
 .side__top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; letter-spacing: -.01em; padding: 0 8px; }
 /* Mobile drawer controls — hidden on desktop */
@@ -130,6 +130,13 @@ code, .mono { font-family: var(--mono); }
 .btn--sm { height: 38px; padding: 0 14px; gap: 6px; }
 .btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
 .btn--sm svg { width: 16px; height: 16px; }
+/* Astryx primary buttons are a filled green; the base theme colours their label
+   with --color-text-primary (black in light mode), which is unreadable on the
+   green fill. Force a white label + icon on both themes, like a proper primary
+   button. `.x1ewilqj` is Astryx's primary-variant atomic class (pinned
+   @astryxdesign 0.7.18) — revisit this selector if the Astryx version changes. */
+.astryx-button.x1ewilqj,
+.astryx-button.x1ewilqj :where(span, svg, path) { color: var(--color-on-dark); fill: currentColor; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 500; transition: border-color .15s var(--ease), background .15s var(--ease), color .15s var(--ease), transform .12s var(--ease); }
@@ -287,16 +294,14 @@ code, .mono { font-family: var(--mono); }
 
 /* Solve page bento */
 .solve-bento { margin-top: 24px; align-items: stretch; }
-.solve__editor { display: flex; flex-direction: column; gap: 16px; }
+.solve__editor { display: flex; flex-direction: column; gap: 16px; container-type: inline-size; }
 .solve__player-panel { display: flex; flex-direction: column; gap: 12px; }
 .solve__stages-wrap { width: 100%; }
+/* Solution panel: let the grid's stretch size the card and keep the content at
+   its natural height. The old height:0/overflow:hidden hack clipped the cube,
+   move list, controls and finger hints — never reintroduce it. */
 @media (min-width: 760px) {
-  .solve__player-panel { height: 0; min-height: 100%; overflow: hidden; }
-  .solve__player-panel .solve__player { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: none; align-self: stretch; }
-  .solve__player-panel .player { flex: 1; min-height: 0; gap: 10px; }
-  .solve__player-panel .player__stage { flex: 1 1 0; min-height: 180px; max-height: min(340px, 38vh); aspect-ratio: 1 / 1; width: auto; max-width: 100%; }
-  .solve__player-panel .moves { max-height: 96px; overflow-y: auto; flex-shrink: 1; }
-  .solve__player-panel .hands { flex-shrink: 0; }
+  .solve__player-panel .player__stage { max-width: 360px; }
   .solve__player-panel .hands__svg { width: 150px; }
 }
 .swatch { width: 34px; height: 34px; border-radius: 9px; border: 2px solid var(--line); padding: 0; box-shadow: var(--shadow-sm); transition: transform .14s var(--ease), box-shadow .14s var(--ease), border-color .14s var(--ease); }
@@ -310,7 +315,10 @@ code, .mono { font-family: var(--mono); }
 .net-face--R { grid-column: 3; grid-row: 2; }
 .net-face--B { grid-column: 4; grid-row: 2; }
 .net-face--D { grid-column: 2; grid-row: 3; }
-.net-cell { width: 30px; height: 30px; border: 1px solid rgba(0, 0, 0, .18); border-radius: 4px; padding: 0; }
+/* Size the 4-face net to the editor CARD, not the viewport, so it never
+   overflows when the editor is squeezed into a narrow bento column (e.g. the
+   2-column tablet layout). 12 cell-widths + ~80px of net gaps/padding. */
+.net-cell { width: clamp(15px, calc((100cqi - 80px) / 12), 30px); height: clamp(15px, calc((100cqi - 80px) / 12), 30px); border: 1px solid rgba(0, 0, 0, .18); border-radius: 4px; padding: 0; }
 .net-cell:not(:disabled):hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .net-cell--fixed { cursor: default; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .25); }
 .solve__actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -360,10 +368,11 @@ code, .mono { font-family: var(--mono); }
   .scrim { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, .45); }
   .hamburger { display: grid; }
   .top { padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  /* Search must shrink to fit beside the hamburger — otherwise it overflows the
+     viewport at the narrowest widths (~320px). */
+  .top .search { flex: 1 1 auto; min-width: 0; }
   .content { padding: 20px 16px; }
   .notation, .case__grid { grid-template-columns: minmax(0, 1fr); }
-  /* Keep the 4-face net inside the editor card at every width */
-  .net-cell { width: clamp(16px, calc((100vw - 140px) / 12), 30px); height: clamp(16px, calc((100vw - 140px) / 12), 30px); }
   .notation__player { order: -1; }
   .sticky { position: static; }
   /* Notation: cube sits up top (order -1); one move group keeps the page short */
@@ -436,8 +445,6 @@ code, .mono { font-family: var(--mono); }
 
 /* Phones: keep the net and dense controls from overflowing */
 @media (max-width: 480px) {
-  /* 4 faces wide must fit: 12 cells + net gaps/padding (~72px) + content padding (32px) + editor card padding (36px) */
-  .net-cell { width: clamp(16px, calc((100vw - 140px) / 12), 30px); height: clamp(16px, calc((100vw - 140px) / 12), 30px); }
   .grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
   .page-title { font-size: 25px; }
   .hero h1 { font-size: 26px; }
@@ -447,17 +454,52 @@ code, .mono { font-family: var(--mono); }
 }
 
 /* Cube Without Algorithms lesson */
-.intuitive { display: flex; flex-direction: column; gap: 34px; max-width: 760px; margin-inline: auto; width: 100%; min-width: 0; }
+.intuitive { display: flex; flex-direction: column; gap: 28px; max-width: 1000px; margin-inline: auto; width: 100%; min-width: 0; }
 .intuitive__header { display: flex; flex-direction: column; gap: 10px; }
 .intuitive__header .lede { margin: 0; }
 .intuitive :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 
-.toc { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
-.toc__item { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 5px 12px 5px 6px; font-size: 13px; text-align: left; transition: border-color .15s var(--ease), color .15s var(--ease), background .15s var(--ease); }
-.toc__item:hover { border-color: var(--accent); color: var(--accent); }
-.toc__num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; padding: 1px 5px; flex: none; }
+/* Chapter layout: readable column + a pinned chapter rail (scroll-spy). */
+.intuitive__layout { display: grid; grid-template-columns: minmax(0, 1fr) 196px; gap: 36px; align-items: start; }
+.intuitive__main { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
 
-.chapter { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 72px; }
+.chapnav { position: sticky; top: 88px; align-self: start; max-height: calc(100dvh - 112px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
+.chapnav__label { margin: 0 0 8px 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chapnav__list { display: flex; flex-direction: column; gap: 2px; }
+.chapnav__item { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); font-size: 13px; text-align: left; transition: background .15s var(--ease), color .15s var(--ease); }
+.chapnav__item:hover { background: var(--surface-2); }
+.chapnav__item.is-active { background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+.chapnav__num { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--muted); flex: none; min-width: 18px; }
+.chapnav__item.is-active .chapnav__num { color: var(--accent); }
+.chapnav__title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.chapter { display: flex; flex-direction: column; gap: 14px; min-width: 0; scroll-margin-top: 88px; }
+
+/* Mobile chapter menu: a trigger button + a slide-in <dialog> drawer (the rail
+   is desktop-only). Hidden on desktop. */
+.chapnav-trigger { display: none; }
+
+.chapdrawer { border: 0; margin: 0; padding: 0; max-width: none; max-height: none; inset: 0 auto 0 0; height: 100dvh; width: min(80vw, 300px); background: var(--bg); box-shadow: var(--shadow-lg); translate: -100% 0; transition: translate .24s var(--ease), overlay .24s allow-discrete, display .24s allow-discrete; }
+.chapdrawer[open] { translate: 0 0; }
+@starting-style { .chapdrawer[open] { translate: -100% 0; } }
+.chapdrawer::backdrop { background: rgba(0, 0, 0, .45); opacity: 1; transition: opacity .24s var(--ease), overlay .24s allow-discrete, display .24s allow-discrete; }
+@starting-style { .chapdrawer[open]::backdrop { opacity: 0; } }
+.chapdrawer__sheet { display: flex; flex-direction: column; gap: 8px; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
+.chapdrawer__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.chapdrawer__head span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.chapdrawer__close { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink); }
+.chapdrawer__close svg { width: 18px; height: 18px; fill: currentColor; }
+
+@media (max-width: 900px) {
+  .intuitive { max-width: 760px; }
+  .intuitive__layout { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .chapnav { display: none; }
+  .chapnav-trigger { display: flex; align-items: center; gap: 9px; position: sticky; top: 62px; z-index: 4; width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); font-size: 13px; font-weight: 600; }
+  .chapnav-trigger svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+  .chapnav-trigger__cur { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-weight: 500; }
+  .chapnav-trigger__cur b { font-family: var(--mono); color: var(--accent); font-weight: 700; margin-right: 4px; }
+  .chapter { scroll-margin-top: 120px; }
+}
 .chapter__head { display: flex; align-items: baseline; gap: 12px; }
 .chapter__num { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent); border: 1.5px solid var(--accent); border-radius: 6px; padding: 2px 7px; flex: none; }
 .chapter h2 { font-size: 22px; letter-spacing: -.01em; }

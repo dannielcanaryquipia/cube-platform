@@ -1,4 +1,6 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Icon } from "@astryxdesign/core/Icon";
+import { List, X } from "@phosphor-icons/react";
 import { chapters, header, footer } from "../data/intuitive.js";
 import { renderInline } from "../components/InlineText.jsx";
 import AlgLine from "../components/AlgLine.jsx";
@@ -73,16 +75,65 @@ function Block({ block }) {
   }
 }
 
+function ChapterList({ active, onPick }) {
+  return (
+    <nav className="chapnav__list" aria-label="Chapters">
+      {chapters.map((ch) => (
+        <button
+          key={ch.id} type="button"
+          className={`chapnav__item${active === ch.id ? " is-active" : ""}`}
+          aria-current={active === ch.id ? "true" : undefined}
+          onClick={() => onPick(ch.id)}
+        >
+          <span className="chapnav__num">{ch.num}</span>
+          <span className="chapnav__title">{ch.title}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export default function Intuitive() {
+  const [active, setActive] = useState(chapters[0].id);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dialogRef = useRef(null);
+
   const jump = useCallback((id) => {
     const el = document.getElementById(id);
     if (!el) return;
+    setActive(id);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    // Move focus for keyboard users without re-scrolling.
-    el.setAttribute("tabindex", "-1");
-    el.focus({ preventScroll: true });
+    el.focus({ preventScroll: true }); // sections carry tabindex=-1 for keyboard users
   }, []);
+
+  const pickFromMenu = useCallback((id) => { setMenuOpen(false); jump(id); }, [jump]);
+
+  // Scroll-spy (IntersectionObserver fallback — the native scroll-target-group /
+  // :target-current path needs #fragment links, which HashRouter would hijack).
+  // Mirrors the visible chapter onto aria-current + the rail/trigger highlight.
+  useEffect(() => {
+    const sections = chapters.map((c) => document.getElementById(c.id)).filter(Boolean);
+    if (!sections.length) return;
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting);
+      if (!visible.length) return;
+      visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      setActive(visible[0].target.id);
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sections.forEach((s) => obs.observe(s));
+    return () => obs.disconnect();
+  }, []);
+
+  // Drive the native <dialog> imperatively (React doesn't own dialog openness).
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (menuOpen && !d.open) d.showModal();
+    else if (!menuOpen && d.open) d.close();
+  }, [menuOpen]);
+
+  const current = chapters.find((c) => c.id === active) || chapters[0];
 
   return (
     <div className="intuitive">
@@ -92,26 +143,54 @@ export default function Intuitive() {
         <p className="lede">{renderInline(header.lede)}</p>
       </header>
 
-      <nav className="toc" aria-label="Chapters">
-        {chapters.map((ch) => (
-          <button key={ch.id} type="button" className="toc__item" onClick={() => jump(ch.id)}>
-            <span className="toc__num">{ch.num}</span>
-            <span className="toc__title">{ch.title}</span>
+      <div className="intuitive__layout">
+        <main className="intuitive__main">
+          {/* Mobile: a menu button that opens the chapter drawer (shows where you are). */}
+          <button
+            type="button" className="chapnav-trigger"
+            aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="chapter-drawer"
+            onClick={() => setMenuOpen(true)}
+          >
+            <Icon icon={List} size="sm" aria-hidden="true" />
+            <span>Chapters</span>
+            <span className="chapnav-trigger__cur"><b>{current.num}</b> {current.title}</span>
           </button>
-        ))}
-      </nav>
 
-      {chapters.map((ch) => (
-        <section key={ch.id} id={ch.id} className="chapter" aria-labelledby={`${ch.id}-h`}>
-          <div className="chapter__head">
-            <span className="chapter__num">{ch.num}</span>
-            <h2 id={`${ch.id}-h`}>{ch.title}</h2>
+          {chapters.map((ch) => (
+            <section key={ch.id} id={ch.id} className="chapter" tabIndex={-1} aria-labelledby={`${ch.id}-h`}>
+              <div className="chapter__head">
+                <span className="chapter__num">{ch.num}</span>
+                <h2 id={`${ch.id}-h`}>{ch.title}</h2>
+              </div>
+              {ch.blocks.map((b, i) => <Block key={i} block={b} />)}
+            </section>
+          ))}
+          <footer className="intuitive__footer">{footer}</footer>
+        </main>
+
+        {/* Desktop: a pinned chapter rail on the right. */}
+        <aside className="chapnav" aria-label="Chapters">
+          <p className="chapnav__label" aria-hidden="true">Chapters</p>
+          <ChapterList active={active} onPick={jump} />
+        </aside>
+      </div>
+
+      {/* Mobile chapter drawer. Modal <dialog> → native inert/focus/Escape. */}
+      <dialog
+        ref={dialogRef} id="chapter-drawer" className="chapdrawer" aria-label="Chapters"
+        onClose={() => setMenuOpen(false)}
+        onClick={(e) => { if (e.target === dialogRef.current) setMenuOpen(false); }}
+      >
+        <div className="chapdrawer__sheet">
+          <div className="chapdrawer__head">
+            <span>Chapters</span>
+            <button type="button" className="chapdrawer__close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
+              <Icon icon={X} size="sm" aria-hidden="true" />
+            </button>
           </div>
-          {ch.blocks.map((b, i) => <Block key={i} block={b} />)}
-        </section>
-      ))}
-
-      <footer className="intuitive__footer">{footer}</footer>
+          <ChapterList active={active} onPick={pickFromMenu} />
+        </div>
+      </dialog>
     </div>
   );
 }
