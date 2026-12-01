@@ -190,6 +190,7 @@ export default function CaseScreen() {
             stickering={item.set.stickering || 'full'}
             slot={item.slot}
             anchor="end"
+            autoPlay
             showFingers
             phases={[{ label: item.set.title, len: 999 }]}
           />

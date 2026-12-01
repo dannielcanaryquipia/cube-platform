@@ -115,7 +115,7 @@ export default function Solve() {
               <Text as="span" className="solve__summary"><b>{result.moveCount}</b> moves · {result.stages.length} stages</Text>
             </HStack>
             <VStack className="solve__player">
-              <CubePlayer key={result.alg} alg={result.alg} setup={scrambleSetup} anchor="start" showFingers
+              <CubePlayer key={result.alg} alg={result.alg} setup={scrambleSetup} anchor="start" autoPlay showFingers
                 phases={result.stages.map((s) => ({ label: s.caseId ? `${s.stage} · ${s.caseName}` : s.stage, len: s.moves.length }))} />
             </VStack>
           </VStack>

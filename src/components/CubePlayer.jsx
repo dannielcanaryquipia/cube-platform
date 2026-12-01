@@ -19,7 +19,7 @@ const MASKS = {
 
 const LONGITUDE = { FR: 31, FL: -31, BR: 149, BL: -149 };
 
-export default function CubePlayer({ alg, stickering = "full", anchor = "end", autoLoop = false, compact = false, slot, setup = "", showFingers = false, phases = null, onIndex = null, initialSpeed = 1 }) {
+export default function CubePlayer({ alg, stickering = "full", anchor = "end", autoLoop = false, autoPlay = false, compact = false, slot, setup = "", showFingers = false, phases = null, onIndex = null, initialSpeed = 1 }) {
   const host = useRef(null);
   const player = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -188,6 +188,8 @@ export default function CubePlayer({ alg, stickering = "full", anchor = "end", a
       };
       model.detailedTimelineInfo.addFreshListener(onEnd);
       setTimeout(() => p.play(), 400);
+    } else if (autoPlay) {
+      setTimeout(() => p.play(), 400);
     }
     const timer = timerRef.current;
     return () => {
@@ -199,7 +201,7 @@ export default function CubePlayer({ alg, stickering = "full", anchor = "end", a
       player.current = null;
     };
   // oxlint-disable-next-line react-hooks/exhaustive-deps -- speed/cubeColors are synced by dedicated effects; recreating the player on them would break playback
-  }, [alg, stickering, anchor, autoLoop, slot, setup, resetTimer, startTimer, stopTimer, applyCubeColors]);
+  }, [alg, stickering, anchor, autoLoop, autoPlay, slot, setup, resetTimer, startTimer, stopTimer, applyCubeColors]);
 
   useEffect(() => { if (player.current) player.current.tempoScale = speed; }, [speed]);
 

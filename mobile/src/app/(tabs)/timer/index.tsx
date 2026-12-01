@@ -49,6 +49,7 @@ export default function TimerScreen() {
   const [inspectionLeft, setInspectionLeft] = useState(15000);
   const [armed, setArmed] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const [padTouching, setPadTouching] = useState(false);
 
   const startRef = useRef(0);
   const rafRef = useRef<number | null>(null);
@@ -127,6 +128,7 @@ export default function TimerScreen() {
 
   const stopTimer = useCallback(() => {
     if (!runningRef.current) return;
+    runningRef.current = false;
     const t = performance.now() - startRef.current;
     stopRaf();
     setRunning(false);
@@ -188,6 +190,7 @@ export default function TimerScreen() {
   const onPressIn = () => {
     if (runningRef.current) return;
     if (!holdToStart) return;
+    setPadTouching(true);
     clearHold();
     holdTimerRef.current = setTimeout(() => {
       holdTimerRef.current = null;
@@ -197,15 +200,21 @@ export default function TimerScreen() {
   };
 
   const onPressOut = () => {
+    setPadTouching(false);
     clearHold();
-    if (runningRef.current) { stopTimer(); return; }
+    if (runningRef.current) {
+      if (holdToStart) stopTimer();
+      return;
+    }
     if (holdToStart) {
       const wasArmed = armedRef.current;
       setArmed(false);
       if (!wasArmed) return;
+      if (inspectionOn && !inspectingRef.current) startInspection();
+      else startTimer();
+      return;
     }
-    if (inspectionOn && !inspectingRef.current) startInspection();
-    else startTimer();
+    // In tap mode, onPress/onTap handles start and stop to avoid double-fire.
   };
 
   const onTap = () => {
@@ -250,7 +259,7 @@ export default function TimerScreen() {
 
   return (
     <Screen>
-      <PageScroll>
+      <PageScroll scrollEnabled={!padTouching}>
         <PageHeader
           title="Cube Timer"
           lede="Practice with scrambles, inspection, penalties, and Ao5 / Ao12."

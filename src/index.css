@@ -410,7 +410,7 @@ code, .mono { font-family: var(--mono); }
 
 /* Cube timer */
 .timer-bento { margin-top: 20px; }
-.timer-main { align-items: stretch; }
+.timer-main { align-items: stretch; touch-action: none; user-select: none; -webkit-user-select: none; }
 .timer-main--focus { min-height: min(60vh, 520px); justify-content: center; }
 .timer-page { position: relative; isolation: isolate; min-height: calc(100vh - 140px); }
 .timer-page--running { justify-content: center; }

@@ -244,14 +244,21 @@ export default function CubeTimer() {
   const lastResultNote = lastSolve?.penalty === "+2" ? " (+2)" : "";
 
   return (
-    <VStack className={`timer-page${running ? " timer-page--running" : ""}`}>
-      <div className="timer-page-bg" aria-hidden="true">
-        <TimerCubeBg className="timer-page-bg__player" />
-      </div>
+    <div
+      className={`timer-page${running ? " timer-page--running" : ""}`}
+      onPointerDown={onTimerPointerDown}
+      onPointerUp={onTimerPointerUp}
+      onPointerCancel={onTimerPointerCancel}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <VStack>
+        <div className="timer-page-bg" aria-hidden="true">
+          <TimerCubeBg className="timer-page-bg__player" />
+        </div>
       {!running && (
         <>
           <Heading level={1}>Cube Timer <Text as="span" color="secondary">Time your solves</Text></Heading>
-          <Text type="body" color="secondary">Hold the timer area or press Space to arm, release to start. Tap/click or press Space to stop.</Text>
+          <Text type="body" color="secondary">Hold anywhere on the screen or press Space to arm, release to start. Tap/click or press Space to stop.</Text>
         </>
       )}
 
@@ -270,10 +277,6 @@ export default function CubeTimer() {
 
             <div
               className={`timer-touch-zone ${running ? "timer-touch-zone--focus" : ""}`}
-              onPointerDown={onTimerPointerDown}
-              onPointerUp={onTimerPointerUp}
-              onPointerCancel={onTimerPointerCancel}
-              onContextMenu={(e) => e.preventDefault()}
               role="button"
               tabIndex={0}
               aria-label={running ? "Stop timer" : "Hold to start timer"}
@@ -354,6 +357,7 @@ export default function CubeTimer() {
           </>
         )}
       </Grid>
-    </VStack>
+      </VStack>
+    </div>
   );
 }

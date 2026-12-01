@@ -224,6 +224,7 @@ export default function SolveScreen() {
               alg={result.alg}
               setup={movesToString(invertMoves(parseAlg(result.alg)))}
               anchor="start"
+              autoPlay
               showFingers
               phases={result.stages.map((s: any) => ({
                 label: s.caseId ? `${s.stage} · ${s.caseName}` : s.stage,
