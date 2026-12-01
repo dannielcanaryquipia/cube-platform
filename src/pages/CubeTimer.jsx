@@ -121,6 +121,7 @@ export default function CubeTimer() {
 
   const stopTimer = useCallback(() => {
     if (!runningRef.current) return;
+    runningRef.current = false;
     const t = performance.now() - startRef.current;
     cancelAnimationFrame(rafRef.current);
     setRunning(false);
@@ -170,14 +171,14 @@ export default function CubeTimer() {
 
   const onTimerPointerUp = useCallback((e) => {
     if (e.target.closest("button, input, textarea, a, select, [role='button']")) return;
-    if (!holdToStart) return;
     clearTimeout(armTimeoutRef.current);
-    if (runningRef.current) return;
+    if (runningRef.current) { stopTimer(); return; }
+    if (!holdToStart) return;
     if (!armedRef.current) return;
     setArmed(false);
     if (inspectionOn && !inspectingRef.current) startInspection();
     else startTimer();
-  }, [holdToStart, inspectionOn, startInspection, startTimer]);
+  }, [holdToStart, inspectionOn, startInspection, startTimer, stopTimer]);
 
   const onTimerPointerCancel = useCallback(() => {
     clearTimeout(armTimeoutRef.current);
